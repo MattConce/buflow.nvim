@@ -136,7 +136,6 @@ function Bgroups:add_buffer_to_current_group(buf, parent)
 end
 
 function Bgroups:delete_buffer(buf)
-  print("delete this buffer", buf)
   local bparent = self:find(buf)
   if bparent == nil then
     return
@@ -160,8 +159,6 @@ function Bgroups:delete_buffer(buf)
 
   utils.remove_by_value_from_table(self.edges[bparent], buf)
   remove_node(self, buf)
-
-  print("delete", bparent, self.cur_buf, swap_node)
 
   if swap_node == nil and buf == self.cur_buf then
     self:update_current_buffer(bparent)
